@@ -1,0 +1,78 @@
+<mxfile host="65bd71144e">
+    <diagram id="OnlineStore-Terraform-Infrastructure" name="OnlineStore AKS Infrastructure">
+        <mxGraphModel dx="1598" dy="677" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="2" value="Azure Subscription" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="40" width="1080" height="740" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" value="online-store-rg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="100" width="1000" height="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="4" value="AKS Cluster (dev/qa/uat-onlinestore-cluster)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="160" width="580" height="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="Node Pool (nodepool1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="220" width="500" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="Node 1&#xa;Standard_B2s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="270" width="120" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="Node 2&#xa;Standard_B2s" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="270" width="120" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="Kubernetes Components" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="440" width="500" height="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="Namespace: onlinestore&#xa;(Protected - prevent_destroy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b1ddf0;strokeColor=#10739e;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="480" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" value="Network: Azure CNI Overlay&#xa;Service CIDR: 10.0.0.0/16&#xa;Pod CIDR: 10.244.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="480" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" value="Storage Drivers&#xa;✓ Disk CSI&#xa;✓ File CSI&#xa;✓ Snapshot Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fad9d5;strokeColor=#ae4132;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="560" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="Security&#xa;✓ RBAC Enabled&#xa;✓ OIDC Issuer&#xa;✓ Workload Identity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fad7ac;strokeColor=#b46504;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="560" width="220" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" value="Azure Container Registry&#xa;onlinestorecr" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="200" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" value="" style="endArrow=classic;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="4" target="13" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="700" y="400" as="sourcePoint"/>
+                        <mxPoint x="750" y="350" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="16" value="GitHub Actions CI/CD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="350" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="17" value="Branches: DEV, QA, UAT&#xa;Auto-deploy on push&#xa;Terraform plan &amp; apply" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="400" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="18" value="Terraform State&#xa;(Local - terraform.tfstate)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9f7ed;strokeColor=#36393d;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="500" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="19" value="" style="endArrow=classic;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;dashed=1;" parent="1" source="16" target="4" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="600" y="450" as="sourcePoint"/>
+                        <mxPoint x="650" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="20" value="Deploy via&#xa;Terraform" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="19" vertex="1" connectable="0">
+                    <mxGeometry x="0.1" y="1" relative="1" as="geometry">
+                        <mxPoint x="64" y="38" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="21" value="Legend" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=1;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="640" width="280" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="22" value="• K8s Version: 1.32&#xa;• Region: UK South&#xa;• Auto-scaling: Disabled (2 nodes fixed)&#xa;• Network: Azure CNI Overlay" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="770" y="660" width="260" height="50" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

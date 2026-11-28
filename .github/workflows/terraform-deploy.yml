@@ -1,0 +1,88 @@
+name: Terraform AKS Deploy
+
+on:
+  push:
+    branches:
+      - DEV
+    paths:
+      - '**/*.tf'
+      - '**/*.tfvars'
+      - '.github/workflows/terraform-deploy.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  TF_ROOT: ./
+  # Prevent interactive prompts
+  TF_INPUT: false
+  # Lock provider versions if desired (already in main.tf)
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: terraform-${{ github.ref_name }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Terraform Init
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform init
+
+      - name: Terraform Validate
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform validate
+
+      - name: Terraform Format Check
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform fmt -check -diff
+
+      - name: Terraform Plan
+        id: plan
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform plan -input=false -out=${{ github.ref_name }}.tfplan
+
+      - name: Upload Plan Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.ref_name }}-tfplan
+          path: ${{ github.ref_name }}.tfplan
+
+      # Optional manual approval step via environment protection rules (configure in GitHub UI)
+      - name: Apply (Auto-Approve)
+        if: github.event_name == 'push'
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform apply -input=false -auto-approve ${{ github.ref_name }}.tfplan
+
+      # Show AKS Cluster Summary
+      - name: Show AKS Cluster Summary
+        if: always()
+        run: |
+          az aks show --resource-group online-store-rg --name dev-onlinestore-cluster --query '{name:name,location:location,k8sVersion:kubernetesVersion,agentPoolProfiles:agentPoolProfiles[].{name:name,count:count,minCount:nodePoolAutoscalingProfile.minCount,maxCount:nodePoolAutoscalingProfile.maxCount}}' -o json
+
+      - name: Export kubeconfig (Optional)
+        if: always()
+        run: |
+          az aks get-credentials --resource-group online-store-rg --name dev-onlinestore-cluster --overwrite-existing
+          kubectl get nodes || echo "kubectl not required for plan/apply"
+
+      - name: Post Terraform State Warning
+        if: always()
+        run: |
+          echo "NOTE: This workflow uses local state. Consider migrating to remote Azure Storage backend for team safety and concurrency."
